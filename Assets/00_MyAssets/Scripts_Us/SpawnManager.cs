@@ -9,23 +9,26 @@ public class SpawnManager : MonoBehaviour
      *      for now they help us quickly check how things are working
      * -Insects spawn and continue their individual 'ring around the rosie' dance around the lake
     */
-    
-    //landrange
-    int landXRange = 20;
-    int landZRange = 20;
+
+    [Header("Land Spawn Area")] //landrange
+    [SerializeField] int landXRange = 20;
+    [SerializeField] int landZRange = 20;
+
+    [Header("Prefabs")]
     //nutrition and enemey Settings
     //as recommended in Junior Programmer
     public GameObject[] nutritionPrefabs; //allows us to add nutrition prefabs, berries everywhere! (need to fix)
     public GameObject[] enemyPrefabs; //allows us to add enemy prefabs to array
     //Get info from Weather manager
-    [SerializeField] private WeatherManager manager; //gets info from Weather
+    [Header("Weather Info")]
+    [SerializeField] private WeatherManager weatherManager; //gets info from Weather
 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        manager = FindFirstObjectByType<WeatherManager>(); //communicates with WeatherManager
+        weatherManager = FindFirstObjectByType<WeatherManager>(); //communicates with WeatherManager
         InvokeRepeating(nameof(SpawnEnemy), 1, 5);  // previously InvokeRepeating("SpawnEnemy", 2, 10);
         InvokeRepeating(nameof(SpawnNutrition), 1, 5);  // previously InvokeRepeating("SpawnNutrition", 2, 10);
     }

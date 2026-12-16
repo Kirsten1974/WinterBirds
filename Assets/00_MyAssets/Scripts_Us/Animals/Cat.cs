@@ -5,14 +5,14 @@ using UnityEngine;
 public class Cat : Enemy 
 {
     [SerializeField] private float damage = 1f;
-    [SerializeField] private WeatherManager manager; 
+    [SerializeField] private WeatherManager weatherManager; 
     private GameObject player;
     private PlayerDetecter playerDetecter;
     public NestHealth nest;
     void Start()
     {
         //findweather weathermanager //association
-        manager = FindFirstObjectByType<WeatherManager>(); //communicates with WeatherManager
+        weatherManager = FindFirstObjectByType<WeatherManager>(); //communicates with WeatherManager
         //helps find the target (player)
         player = GameObject.FindGameObjectWithTag("Player");
         //makes cat detect the player
@@ -32,7 +32,7 @@ public class Cat : Enemy
         //if (WeatherManager.day == false;)
         //bool day = EffectTimeOfDay.day(true);
 
-        if (!manager.day) //cat moves at night
+        if (!weatherManager.day) //cat moves at night
         {
             transform.Translate(Vector3.forward * Time.deltaTime * moveSpeed); //moves around
         }
@@ -65,7 +65,7 @@ public class Cat : Enemy
     {
         
         //Source: Junior Programmer 4.2
-        if (!manager.day)
+        if (!weatherManager.day)
         {
             //makes cat changes its position by
             //looking at own current position, players position, moves towards player @ deltaTime
@@ -75,6 +75,9 @@ public class Cat : Enemy
             //looked up UnityAPI for MoveTowards info, also recommended fixedDeltaTime
             
         }
+
+        //cats disappear if raining
+        //if (weatherManager.isRaining) { Destroy(gameObject); }
         
     }
     public void DoDamage(float attackDamage)
