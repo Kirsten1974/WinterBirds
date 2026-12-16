@@ -1,18 +1,21 @@
+using System;
 using System.Diagnostics.Tracing;
 using UnityEngine;
 
 public class WeatherManager : MonoBehaviour
 {
-    //SunStuff
+    [Header ("Sun stuff")]//SunStuff
     //public GameObject sunPrefab;
     public Transform sun; //if rotation range = x-xxy, cat leaves else stays around
     public bool day; //public because needs to be accessible to other scripts (eg - cats)
 
-    //Rain
+    [Header("Rain stuff")]//Rain
     [SerializeField] public static float rainShower = 1.0f;
-    public int weather;
-    public bool isRaining; //public because needs to be accessible to other scripts (eg - cats)
-    [SerializeField] public GameObject rainPrefab;
+    [SerializeField] private int weather;
+    [SerializeField] private bool isRaining; //public because needs to be accessible to other scripts (eg - cats)
+    [SerializeField] private GameObject rainPrefab;
+    public static event Action<bool> WeatherCheck;
+    
 
     void Start()
     {
@@ -49,18 +52,21 @@ public class WeatherManager : MonoBehaviour
 
     public void SetRaining()  //is it raining? yes or no? //if (WeatherManager.isRaining)
     {
-        weather = Random.Range(0, 2);
+        weather = UnityEngine.Random.Range(0, 2);
 
-        if (weather == 0) isRaining = false;
-        else isRaining = true;
-    }
+        if (weather == 0) { isRaining = false; Debug.Log("Not raining"); }
+        else { 
+            isRaining = true; 
+            Debug.Log("Raining"); 
+            WeatherCheck?.Invoke(true);}
+        }
     void SpawnRain()
     {
         float xArea = 40f;
         float zArea = 40f;
         float yArea = 40f;       
         
-        Vector3 spawnPos = new Vector3(Random.Range(-xArea, xArea), yArea, Random.Range(-zArea, zArea));
+        Vector3 spawnPos = new Vector3(UnityEngine.Random.Range(-xArea, xArea), yArea, UnityEngine.Random.Range(-zArea, zArea));
 
         Instantiate(rainPrefab, spawnPos, rainPrefab.transform.rotation);
         
