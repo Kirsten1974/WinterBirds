@@ -14,7 +14,7 @@ using UnityEngine;
  */
 public class RedBerrySpawner : NutritionBase
 {
-    public override void AddHealth(int v)
+    public override void AddHealth(float addHP)
     {
         throw new System.NotImplementedException();
     }
