@@ -14,8 +14,22 @@ public class WeatherManager : MonoBehaviour
     [SerializeField] private int weather;
     [SerializeField] private bool isRaining; //public because needs to be accessible to other scripts (eg - cats)
     [SerializeField] private GameObject rainPrefab;
+
     public event Action<bool> WeatherBroadcast;
-    
+
+
+#if UNITY_EDITOR
+
+    [ContextMenu("Testing Rain")]
+
+    private void TestRain()
+    {
+        isRaining = true;
+        WeatherBroadcast?.Invoke(isRaining);
+        Debug.Log("Testing rain");
+    }
+#endif
+
 
     void Start()
     {

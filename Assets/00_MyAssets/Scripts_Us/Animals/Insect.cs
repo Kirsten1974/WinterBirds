@@ -6,7 +6,7 @@ public class Insect : AnimalBase //add IHeal implementation, has foodtag
     public GameObject lake;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public override void Start()
     {
         
     }

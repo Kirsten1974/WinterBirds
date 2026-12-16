@@ -403,13 +403,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f3bff83445ae69409aa7a9801790149, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
+  landXRange: 20
+  landZRange: 20
   nutritionPrefabs:
   - {fileID: 2551045420652847584, guid: cd1e8c9b40823b64ea8d4f0f0cd3bc02, type: 3}
   - {fileID: 1177044670154092836, guid: ea4316119c5e71445b2e5c01f8fc3317, type: 3}
   - {fileID: 209630604}
   enemyPrefabs:
-  - {fileID: 810192224}
-  manager: {fileID: 0}
+  - {fileID: 2197194381303072369, guid: b146cae64ee4cb741bd6534504b3925b, type: 3}
+  weatherManager: {fileID: 0}
 --- !u!4 &194958864
 Transform:
   m_ObjectHideFlags: 0
@@ -1196,12 +1198,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 688338250}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &810192224 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2197194381303072369, guid: b146cae64ee4cb741bd6534504b3925b,
-    type: 3}
-  m_PrefabInstance: {fileID: 7425013094121008206}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &851202273 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8226321976140493047, guid: fbd6b1e3e1106794888c5102735837ac,
@@ -1629,7 +1625,7 @@ MonoBehaviour:
   sun: {fileID: 1594558855}
   day: 0
   weather: 0
-  isRaining: 0
+  isRaining: 1
   rainPrefab: {fileID: 4782605676741430618, guid: f6f5b5a0a6f306242915c891a4e582be,
     type: 3}
 --- !u!4 &1038210140
@@ -4160,7 +4156,7 @@ PrefabInstance:
     - target: {fileID: 3075410839267446634, guid: 5ccc15ad4fcade549be1af2d9bacf6b4,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7139309259172134265, guid: 5ccc15ad4fcade549be1af2d9bacf6b4,
         type: 3}
@@ -4503,7 +4499,7 @@ PrefabInstance:
     - target: {fileID: 1177044670154092836, guid: ea4316119c5e71445b2e5c01f8fc3317,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6738725831649616937, guid: ea4316119c5e71445b2e5c01f8fc3317,
         type: 3}
