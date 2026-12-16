@@ -14,7 +14,7 @@ public class WeatherManager : MonoBehaviour
     [SerializeField] private int weather;
     [SerializeField] private bool isRaining; //public because needs to be accessible to other scripts (eg - cats)
     [SerializeField] private GameObject rainPrefab;
-    public static event Action<bool> WeatherCheck;
+    public event Action<bool> WeatherBroadcast;
     
 
     void Start()
@@ -29,7 +29,7 @@ public class WeatherManager : MonoBehaviour
     {
         EffectTimeOfDay();
         //if (IsRaining()) SpawnRain();
-        if (isRaining) SpawnRain();
+        if (isRaining) SpawnRain(); 
     }
 
     /*
@@ -54,11 +54,15 @@ public class WeatherManager : MonoBehaviour
     {
         weather = UnityEngine.Random.Range(0, 2);
 
-        if (weather == 0) { isRaining = false; Debug.Log("Not raining"); }
+        if (weather == 0) { 
+            isRaining = false; 
+            Debug.Log("Weather:  Not raining");
+            WeatherBroadcast?.Invoke(false);
+        }
         else { 
             isRaining = true; 
-            Debug.Log("Raining"); 
-            WeatherCheck?.Invoke(true);}
+            Debug.Log("Weather: Raining"); 
+            WeatherBroadcast?.Invoke(true);}
         }
     void SpawnRain()
     {
@@ -68,7 +72,11 @@ public class WeatherManager : MonoBehaviour
         
         Vector3 spawnPos = new Vector3(UnityEngine.Random.Range(-xArea, xArea), yArea, UnityEngine.Random.Range(-zArea, zArea));
 
-        Instantiate(rainPrefab, spawnPos, rainPrefab.transform.rotation);
+        if (isRaining)
+        {
+            Instantiate(rainPrefab, spawnPos, rainPrefab.transform.rotation);
+        }
+        else {Destroy(rainPrefab); }
         
     }
     public bool EffectTimeOfDay() //day or night

@@ -5,18 +5,24 @@ using UnityEngine;
 public class Cat : Enemy 
 {
     [SerializeField] private float damage = 1f;
-    [SerializeField] private WeatherManager weatherManager; 
+
     private GameObject player;
     private PlayerDetecter playerDetecter;
     public NestHealth nest;
-    void Start()
+
+
+    public override void Start()
     {
-        //findweather weathermanager //association
-        weatherManager = FindFirstObjectByType<WeatherManager>(); //communicates with WeatherManager
+        //weather info retrieved in AnimalBase //weatherManager.WeatherBroadcast += CheckWeather;
+        base.Start();       
+
         //helps find the target (player)
         player = GameObject.FindGameObjectWithTag("Player");
+
         //makes cat detect the player
         playerDetecter = FindFirstObjectByType<PlayerDetecter>();
+        //subscription to the weatherBroadcast
+        
     }
 
     // Update is called once per frame
@@ -37,7 +43,16 @@ public class Cat : Enemy
             transform.Translate(Vector3.forward * Time.deltaTime * moveSpeed); //moves around
         }
 
+    }
 
+    public override void CheckWeather(bool isRaining)
+    {
+        Debug.Log("Cat knows the weather is " + isRaining);
+        if (isRaining)
+        { 
+            Debug.Log ("eww...cats don't like rain");
+            Destroy(gameObject); //destroys itself if raining
+        }
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -77,7 +92,7 @@ public class Cat : Enemy
         }
 
         //cats disappear if raining
-        //if (weatherManager.isRaining) { Destroy(gameObject); }
+
         
     }
     public void DoDamage(float attackDamage)
