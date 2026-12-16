@@ -25,4 +25,11 @@ public class Insect : AnimalBase //add IHeal implementation, has foodtag
         transform.RotateAround(lake.transform.position, Vector3.up, moveSpeed * Time.deltaTime);
         
     }
+    public override void CheckWeather(bool isRaining)
+    {
+        if (isRaining)
+        {
+            Debug.Log("insects don't care about the weather");
+        }
+    }
 }
