@@ -52,7 +52,7 @@ public class SpawnManager : MonoBehaviour
 
 
 
-    void SpawnEnemy()
+    public void SpawnEnemy()
     {
 
 
@@ -66,7 +66,7 @@ public class SpawnManager : MonoBehaviour
         }
     }
 
-    void SpawnNutrition()
+    public void SpawnNutrition()
     {
 
         //Randomly generates enemy index and spawn position
