@@ -411,7 +411,7 @@ MonoBehaviour:
   - {fileID: 209630604}
   enemyPrefabs:
   - {fileID: 2197194381303072369, guid: b146cae64ee4cb741bd6534504b3925b, type: 3}
-  weatherManager: {fileID: 0}
+  weatherManager: {fileID: 1038210139}
 --- !u!4 &194958864
 Transform:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ public class WeatherManager : MonoBehaviour
     [Header("Rain stuff")]//Rain
     [SerializeField] public static float rainShower = 1.0f;
     [SerializeField] private int weather;
-    [SerializeField] private bool isRaining; //public because needs to be accessible to other scripts (eg - cats)
+    [SerializeField] public bool isRaining; //public because needs to be accessible to other scripts (eg - cats) //K: Changed it to ""public" (was private), so that Spawnmanager/SpawnEnemy can use the information
     [SerializeField] private GameObject rainPrefab;
 
     public event Action<bool> WeatherBroadcast;

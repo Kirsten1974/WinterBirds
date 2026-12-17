@@ -34,20 +34,20 @@ public class SpawnManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    /*void Update()
     {
 
         //random range for all nutrition prefabs
         //int nutritionIndex = Random.Range(0, nutritionPrefabs.Length);
         //random range for all nutrition prefabs
-        int enemyIndex = Random.Range(0, enemyPrefabs.Length);
+        //int enemyIndex = Random.Range(0, enemyPrefabs.Length); <-this is used in the SpawnEnemy, doesn't need to be here = makes Update() unused, could be taken out completely
 
 
 
         // changed to "invoke" in start
         // Instantiate(enemyPrefabs[enemyIndex]); //spawns enemies
 
-    }
+    }*/
 
 
 
@@ -57,10 +57,13 @@ public class SpawnManager : MonoBehaviour
 
 
         //Randomly generates enemy index and spawn position
-        int enemyIndex = Random.Range(0, enemyPrefabs.Length);
-        Vector3 spawnPos = new Vector3(Random.Range(-landXRange, landXRange), 3, Random.Range(-landZRange, landZRange));
+        if (weatherManager.isRaining == false) // added this, so that cats only get spawned when its not raining
+        {
+            int enemyIndex = Random.Range(0, enemyPrefabs.Length);
+            Vector3 spawnPos = new Vector3(Random.Range(-landXRange, landXRange), 3, Random.Range(-landZRange, landZRange));
 
-        Instantiate(enemyPrefabs[enemyIndex], spawnPos, enemyPrefabs[enemyIndex].transform.rotation);
+            Instantiate(enemyPrefabs[enemyIndex], spawnPos, enemyPrefabs[enemyIndex].transform.rotation);
+        }
     }
 
     void SpawnNutrition()
