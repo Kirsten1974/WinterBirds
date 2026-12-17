@@ -2,7 +2,7 @@ using JetBrains.Annotations;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class Cat : Enemy 
+public class Cat : Enemy
 {
     [SerializeField] private float damage = 1f;
 
@@ -104,15 +104,15 @@ public class Cat : Enemy
 
         
     }
-    public void DoDamage(BirdHealth bird, float amount)
+    /*public void DoDamage(BirdHealth bird, float amount)
     {
         bird.TakeDamage(amount); 
     }
 
-    public void DoDamageToNest(NestHealth nest, float amount)
+    public void DoDamageToNest(NestHealth nest, float amount)   //Implemented in Enemy class
     {
         nest.TakeDamage(amount);
 
         // Add extra functionality.
-    }
+    }*/ 
 }

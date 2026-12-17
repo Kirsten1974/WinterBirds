@@ -38,9 +38,20 @@ public abstract class AnimalBase : MonoBehaviour //this class has all the 'what'
     }
 
 }
-public abstract class Enemy : AnimalBase //, IDoDamage //Still needs IDoDamage implementation
+public abstract class Enemy : AnimalBase , IDoDamage
     {
-        [SerializeField] protected float attackDamage;
+    public void DoDamage(BirdHealth bird, float amount)
+    {
+        bird.TakeDamage(amount);
+    }
+
+    public void DoDamageToNest(NestHealth nest, float amount)
+    {
+        nest.TakeDamage(amount);
+
+        // Add extra functionality.
+    }
+    [SerializeField] protected float attackDamage;
 
         public abstract void TargetPlayer(); //chases player, Sab
 
