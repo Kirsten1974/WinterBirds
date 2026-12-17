@@ -171,9 +171,8 @@ MonoBehaviour:
   moveSpeed: 20
   giveUpTimer: 3
   animalHealth: 5
-  attackDamage: 0.01
+  attackDamage: 1.03
   damage: 20
-  manager: {fileID: 0}
   nest: {fileID: 0}
 --- !u!136 &4096434541536961372
 CapsuleCollider:
