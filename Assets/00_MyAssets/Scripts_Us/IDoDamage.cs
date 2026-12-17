@@ -10,7 +10,7 @@ public interface IDoDamage
      *      may be given, eg: attackDamage from enemy class                
     */
 
-    public abstract void DoDamage(float attackDamage); 
+    public abstract void DoDamage(BirdHealth bird, float amount); 
     public abstract void DoDamageToNest(NestHealth nest, float amount);
 
 }
