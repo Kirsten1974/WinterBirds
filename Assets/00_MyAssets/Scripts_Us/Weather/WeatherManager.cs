@@ -34,7 +34,7 @@ public class WeatherManager : MonoBehaviour
     void Start()
     {
         //InvokeRepeating("SetRaining", 2f, 5f); //spawns rain every 5 second
-        InvokeRepeating(nameof(SetRaining), 2f, 5f); //'nameof' shown to us by Sami
+        InvokeRepeating(nameof(SetRaining), 2f, 15f); //'nameof' shown to us by Sami
     }
     
 

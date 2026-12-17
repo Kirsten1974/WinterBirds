@@ -9,6 +9,8 @@ TagManager:
   - Ground
   - Nest
   - LandBorder
+  - Berry
+  - Stick
   layers:
   - Default
   - TransparentFX
