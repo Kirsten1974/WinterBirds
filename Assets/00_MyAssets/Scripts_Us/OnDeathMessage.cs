@@ -29,7 +29,7 @@ public class OnDeathMessage : MonoBehaviour
     }
 
     public void ResetGame()
-    { SceneManager.Sceneloader}
-
-
+    {
+        SceneManager.LoadScene("WinterBirdsScene_0Main");
+    }
 }
