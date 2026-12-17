@@ -1,3 +1,4 @@
+using System;
 using Unity.FPS.Game;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ public class BirdHealth : MonoBehaviour
 {
     public float birdMaxHealth = 100f;
     public float birdHealth;
+    public event Action <bool> birdAlive; //event
 
     public float Width, Height;
     [SerializeField] private RectTransform healthBar;
@@ -16,7 +18,6 @@ public class BirdHealth : MonoBehaviour
         birdHealth = Mathf.Clamp(birdHealth, 0, birdMaxHealth);
         float newWidth = (birdHealth / birdMaxHealth) * Width;
         healthBar.sizeDelta = new Vector2(newWidth, Height);
-
     }
 
     private bool birdDead = false;
@@ -36,7 +37,8 @@ public class BirdHealth : MonoBehaviour
             birdHealth = 0f;
             birdDead = true;
             Debug.Log("The bird is dead!");
-
+            //broadcast event
+            birdAlive?.Invoke(false);
         }
         SetHealth(birdHealth);
     }
