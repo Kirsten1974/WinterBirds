@@ -65,6 +65,15 @@ public class Cat : Enemy
                 DoDamageToNest(nest, damage);  //cat and cat clone deal damage to the nest if the nests health is not 0
             }
         }
+        if (other.CompareTag("Player"))
+        {
+            BirdHealth bird = other.GetComponent<BirdHealth>();   
+                                                                  
+            if (bird != null)
+            {
+                DoDamage(bird, damage);  
+            }
+        }
         /* if (other.CompareTag("Nest"))  // this only worked for the original cat, not the cat clones
          {
              DoDamageToNest (nest, damage); 
@@ -95,9 +104,9 @@ public class Cat : Enemy
 
         
     }
-    public void DoDamage(float attackDamage)
+    public void DoDamage(BirdHealth bird, float amount)
     {
-        throw new System.NotImplementedException();
+        bird.TakeDamage(amount); 
     }
 
     public void DoDamageToNest(NestHealth nest, float amount)

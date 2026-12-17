@@ -14,7 +14,7 @@ public class PlayerMove_v2 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        turnSpeed = speed * 4;
+        //turnSpeed = speed * 4;
         moveAction.Enable();
     }
 
@@ -31,8 +31,8 @@ public class PlayerMove_v2 : MonoBehaviour
         transform.Rotate(Vector3.up, Time.deltaTime * moveInput.x * turnSpeed);
 
         //flies up and down + rotates accordingly
-        //transform.Translate(Vector3.up * moveInput.z * speed * Time.deltaTime);
-        transform.Rotate(Vector3.right, Time.deltaTime * turnSpeed * moveInput.z);
+        transform.Translate(Vector3.up * moveInput.z * speed * Time.deltaTime, Space.Self);
+        //transform.Rotate(Vector3.right, Time.deltaTime * turnSpeed * moveInput.z);
 
         
     }
