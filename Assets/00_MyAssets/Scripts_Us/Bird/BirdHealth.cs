@@ -37,6 +37,8 @@ public class BirdHealth : MonoBehaviour
             birdHealth = 0f;
             birdDead = true;
             Debug.Log("The bird is dead!");
+            Destroy(gameObject);
+
             //broadcast event
             birdAlive?.Invoke(false);
         }
