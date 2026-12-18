@@ -1,19 +1,20 @@
-using AH2715;
 using JetBrains.Annotations;
 using UnityEngine;
-
-public class Collector : MonoBehaviour
+namespace AH2715
 {
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip pickupSound;
-
-    public void OnTriggerEnter(Collider other)
+    public class Collector : MonoBehaviour
     {
-        if (other.TryGetComponent(out ICollectible  collectible))
-        {
-            collectible.Collect();
-            audioSource.PlayOneShot(pickupSound);
-        }
-    }
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip pickupSound;
 
+        public void OnTriggerEnter(Collider other)
+        {
+            if (other.TryGetComponent(out ICollectible collectible))
+            {
+                collectible.Collect();
+                audioSource.PlayOneShot(pickupSound);
+            }
+        }
+
+    }
 }
