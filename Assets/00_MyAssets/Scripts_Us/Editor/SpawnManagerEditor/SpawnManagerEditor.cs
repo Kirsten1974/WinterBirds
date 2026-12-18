@@ -31,6 +31,10 @@ public class SpawnManagerEditor : Editor
         {
             guiSpawnManager.SpawnNutrition();
         }
+        if (GUILayout.Button("Spawn Sticks"))
+        {
+            guiSpawnManager.SpawnEnemy();
+        }
 
     }
    
