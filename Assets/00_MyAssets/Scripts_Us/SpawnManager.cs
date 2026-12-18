@@ -19,6 +19,7 @@ public class SpawnManager : MonoBehaviour
     //as recommended in Junior Programmer
     public GameObject[] nutritionPrefabs; //allows us to add nutrition prefabs, berries everywhere! (need to fix)
     public GameObject[] enemyPrefabs; //allows us to add enemy prefabs to array
+    public GameObject[] nestPrefabs;
     //Get info from Weather manager
     [Header("Weather Info")]
     [SerializeField] private WeatherManager weatherManager; //gets info from Weather
@@ -76,4 +77,16 @@ public class SpawnManager : MonoBehaviour
         Instantiate(nutritionPrefabs[nutritionIndex], spawnPos, nutritionPrefabs[nutritionIndex].transform.rotation);
     }
 
+    public void SpawnSticks()
+    {
+
+
+        //Randomly generates sticks or other future materials
+        {
+            int nestIndex = Random.Range(0, nestPrefabs.Length);
+            Vector3 spawnPos = new Vector3(Random.Range(-landXRange, landXRange), 3, Random.Range(-landZRange, landZRange));
+
+            Instantiate(nestPrefabs[nestIndex], spawnPos, nestPrefabs[nestIndex].transform.rotation);
+        }
+    }
 }
